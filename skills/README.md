@@ -32,6 +32,9 @@ This folder contains a curated library of **practical developer skills** for bui
 | 36 | [APEXlang: Declarative Application Definitions for AI-Generated Enterprise Apps](36_apexlang_ai_application_generator.md) | Why an AI coding agent should target APEXlang's declarative application definition instead of implementation code — the three ways to generate it, and how conversational requests become scoped, reviewable edits |
 | 37 | [Evaluating AI-Generated Enterprise Applications: A Governance-First Framework](37_evaluating_ai_generated_enterprise_apps.md) | A seven-point check, distilled from eleven independent industry analysts, for judging whether any AI application-generation approach is actually enterprise-ready |
 | 39 | [Integrating AI Providers with Select AI on Oracle AI Database 26ai Free](39_ai_provider_integration_select_ai.md) | Connect Select AI to OCI Generative AI, AWS Bedrock (Claude Opus/Sonnet), OpenAI, Azure OpenAI (Microsoft Copilot's engine), Anthropic, Google Gemini, Hugging Face, and OpenAI-compatible providers (xAI Grok, DeepSeek) — including the on-prem DBMS_CLOUD install 26ai Free requires |
+| 40 | [GraphQL Table Function in Oracle AI Database](40_graphql_table_function_oracle_ai_database/SKILL.md) | Shape relational rows into nested JSON with GraphQL syntax through the SQL `GRAPHQL` table function — directives, `PASSING` variables, known limitations, and when to choose it over duality views or ORDS GraphQL |
+| 41 | [Image-Aware Agent Memory with Oracle AI Agent Memory](41_image_aware_agent_memory/SKILL.md) | Persist screenshots, receipts, and forms as searchable image records, find them through text descriptions, keep default readback free of raw bytes, and hydrate explicitly with `include_bytes=True` |
+| 42 | [Select AI on Autonomous AI Database Dedicated: What's New](42_select_ai_adb_dedicated_whats_new/SKILL.md) | Move the AI to the data on ADB-D — AWS Bedrock provider, in-database ONNX embeddings for RAG, synthetic data, feedback, conversations, NL2GRAPH, and Select AI Agent, plus the release-level, egress, privilege, and capacity checks Dedicated requires |
 | 43 | [Durable Application Memory with Mem0 Python and Oracle AI Database](43_mem0_oracle_ai_database_application_memory/SKILL.md) | Give a Python app scoped, searchable, updatable memory with Mem0 on Oracle AI Database — user- and agent-scoped retrieval, metadata filters, update/delete lifecycle, and table/payload inspection for debugging |
 
 ---
@@ -128,6 +131,30 @@ The recurring themes across these independent assessments — that AI-generated 
 ---
 
 **Skill 39 — Integrating AI Providers with Select AI on Oracle AI Database 26ai Free** is compiled from Oracle's own official documentation and provider documentation rather than a single third-party article: primarily the [Oracle AI Database Select AI User's Guide, 26ai](https://docs.oracle.com/en/database/oracle/oracle-database/26/selai/oracle-database-select-ai-users-guide.pdf), the Oracle blog post ["Announcing Additional AI Providers for Oracle Autonomous Database Select AI"](https://blogs.oracle.com/machinelearning/announcing-additional-ai-providers-for-oracle-autonomous-database-select-ai) by **Mark Hornick**, Senior Director, AI and Machine Learning Product Management, Oracle, the [DBMS_CLOUD Family of Packages installation guide](https://docs.oracle.com/en/database/oracle/oracle-database/23/sutil/dbms_cloud-family-packages.html) (manual installation requirement specific to customer-managed/Free editions), the AWS Database Blog post ["Natural language queries on Oracle Database 26ai: Getting started with Select AI on Amazon RDS for Oracle with Amazon Bedrock"](https://aws.amazon.com/blogs/database/natural-language-queries-on-oracle-database-26ai-getting-started-with-select-ai-on-amazon-rds-for-oracle-with-amazon-bedrock/), and Microsoft's January 2026 Product Terms documenting the Azure AI Foundry → Microsoft Foundry rebrand. All steps, profile examples, and prose in Skill 39 were independently written and adapted from the general patterns these sources document; provider model names (OpenAI, xAI, DeepSeek) are noted as subject to frequent change and should be verified against each provider's current documentation before production use.
+
+---
+
+**Skill 40 — GraphQL Table Function in Oracle AI Database** is based on the article
+**["GraphQL in Oracle Database 23ai/26ai"](https://oracle-base.com/articles/23/graphql-23)**
+by **Tim Hall**, [ORACLE-BASE](https://oracle-base.com), created September 29, 2024 and last updated November 14, 2025.
+
+The topic coverage — the `GRAPHQL` table function, its directives, `PASSING` variables, QBE filter specifications, and the relationship to duality views and ORDS — along with the documented-but-failing `limit` argument noted in the skill's limitations section, originates from Tim Hall's article. The sample schema, all code examples, and all prose in Skill 40 were independently written and are not reproduced from the original post.
+
+---
+
+**Skill 41 — Image-Aware Agent Memory with Oracle AI Agent Memory** is based on the article
+**["Image-Aware AI Agent Memory: From Visual Inputs to Searchable Context"](https://blogs.oracle.com/developers/image-aware-ai-agent-memory-from-visual-inputs-to-searchable-context)**
+by **Daniela Pavlenco**, Developer Advocate, Oracle, published on the [Oracle Developers Blog](https://blogs.oracle.com/developers/), October 12, 2026.
+
+The core ideas — images persisted as managed `DOCUMENT` records, text-based (description or caption) image search rather than pixel similarity, default omission of raw bytes on readback with explicit hydration via `include_bytes=True`, ordered text-plus-image message content, and the reminder that metadata scoping is not authorization — originate from Daniela Pavlenco's article and its companion notebook in [oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub/blob/main/notebooks/agent_memory/oracle_agent_memory_image_aware_memory.ipynb). The workflow structure, sample scenario, SQL, code examples, and all prose in Skill 41 were independently written and are not reproduced from the original post.
+
+---
+
+**Skill 42 — Select AI on Autonomous AI Database Dedicated: What's New** is based on the article
+**["Move the AI to the Data: What's New in Select AI for Autonomous AI Database on Dedicated Infrastructure"](https://blogs.oracle.com/developers/move-the-ai-to-the-data-whats-new-in-select-ai-for-autonomous-ai-database-on-dedicated-infrastructure)**
+by **Saurabh Shah**, Principal Product Manager, Oracle, published on the [Oracle Developers Blog](https://blogs.oracle.com/developers/) on September 5, 2026 (a syndicated copy of the [original post on the Oracle Autonomous AI Database blog](https://blogs.oracle.com/autonomous-ai-database/move-the-ai-to-the-data-whats-new-in-select-ai-for-autonomous-ai-database-on-dedicated-infrastructure)).
+
+The framing — the AI profile as the single unit of configuration; the ten capabilities (AWS Bedrock provider, in-database ONNX embeddings, synthetic data, feedback, conversations, NL2GRAPH, metadata-aware generation, translation, summarization, Select AI Agent); and the ADB-D-specific checks (release update level, egress, privileges, capacity) — originates from Saurabh Shah's article. The workflow structure, sample retail schema, SQL and PL/SQL examples, decision tables, and all prose in Skill 42 were independently written and are not reproduced from the original post.
 
 ---
 
