@@ -36,6 +36,7 @@ This folder contains a curated library of **practical developer skills** for bui
 | 41 | [Image-Aware Agent Memory with Oracle AI Agent Memory](41_image_aware_agent_memory/SKILL.md) | Persist screenshots, receipts, and forms as searchable image records, find them through text descriptions, keep default readback free of raw bytes, and hydrate explicitly with `include_bytes=True` |
 | 42 | [Select AI on Autonomous AI Database Dedicated: What's New](42_select_ai_adb_dedicated_whats_new/SKILL.md) | Move the AI to the data on ADB-D — AWS Bedrock provider, in-database ONNX embeddings for RAG, synthetic data, feedback, conversations, NL2GRAPH, and Select AI Agent, plus the release-level, egress, privilege, and capacity checks Dedicated requires |
 | 43 | [Durable Application Memory with Mem0 Python and Oracle AI Database](43_mem0_oracle_ai_database_application_memory/SKILL.md) | Give a Python app scoped, searchable, updatable memory with Mem0 on Oracle AI Database — user- and agent-scoped retrieval, metadata filters, update/delete lifecycle, and table/payload inspection for debugging |
+| 44 | [AI-Assisted Development in Oracle APEX 26.2: The Lifecycle and the Validate, Review, Import Gate](44_ai_assisted_apex_development_lifecycle/SKILL.md) | Where AI helps across the APEX lifecycle and where a human signs off — the `apex validate` → CodeScan → diff review → `apex import` gate for AI-generated APEXlang changes, task-level assists with guardrails, routing for in-app AI features, and pilot metrics that separate structural benefits from unmeasured productivity claims |
 
 ---
 
@@ -163,6 +164,14 @@ The framing — the AI profile as the single unit of configuration; the ten capa
 by **Srinidhi Sathyamurthy**, AI Developer Advocate, Oracle, published on the [Oracle Developers Blog](https://blogs.oracle.com/developers/), November 9, 2026.
 
 The core ideas — application memory as curated, scoped, retrievable records rather than chat history; the Mem0 `oracledb` vector store provider that stores each memory as one Oracle row (id, `VECTOR` column, JSON payload); user-scoped and agent-scoped retrieval combined with metadata filters; `infer=False` for predictable writes before adding LLM extraction; update and delete as first-class lifecycle operations; direct inspection of the table and raw payload for debugging; and the demo-to-production checklist — originate from Srinidhi Sathyamurthy's article and its companion notebook in [oracle-devrel/oracle-ai-developer-hub](https://github.com/oracle-devrel/oracle-ai-developer-hub/blob/main/notebooks/mem0_python_oracle_ai_database.ipynb). The support-assistant scenario, code examples, SQL, and all prose in Skill 43 were independently written and are not reproduced from the original post.
+
+---
+
+**Skill 44 — AI-Assisted Development in Oracle APEX 26.2: The Lifecycle and the Validate, Review, Import Gate** is based on the article
+**["From Low-Code to AI-Assisted Development: How Oracle APEX Is Changing the Way Applications Are Built"](https://waykitech.com/blog/from-low-code-to-ai-assisted-development-oracle-apex/)**
+by **Diego Calderón**, [Waykitech](https://waykitech.com) (an Oracle consulting firm based in Los Angeles), published on the [Waykitech blog](https://waykitech.com/blog/), December 17, 2026.
+
+The core ideas — AI-assisted development as a model in which the developer keeps the technical decisions; AI generating and modifying a declarative APEXlang definition rather than implementation code, so the result can be inspected, compared, reviewed, and approved; the recommended workflow of validating and importing only when validation succeeds; the APEX 26.2 additions (file-level import, static analysis of APEXlang with SQLcl CodeScan, AI Interactive Reports with natural-language computed columns, model choice, Reasoning Effort, and the Deep Data Security integration for AI Agent tools); the task-level assists (translations, help text, PL/SQL refactoring, personal-data identification); and the list of AI features that can be built into applications — originate from Diego Calderón's article. Because the article is a practitioner overview rather than Oracle documentation, the SQLcl commands and version statements in Skill 44 were cross-checked against Oracle's own documentation. The lifecycle map, gate procedure, review checklist, routing table, pilot-metrics guidance, and all prose in Skill 44 were independently written and are not reproduced from the original post.
 
 ---
 
